@@ -2,32 +2,34 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 import balconyAfter from "../photos/balcony view.jpeg";
 import balconyBefore from "../photos/balcony view before.jpeg";
 
 export default function BeforeAfterComparison() {
+  const { dictionary } = useLanguage();
   const [reveal, setReveal] = useState(50);
 
   return (
     <section aria-labelledby="balcony-comparison-title" className="mt-12">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <p className="specimen-tag">Balcony refresh</p>
+          <p className="specimen-tag">{dictionary.balconyRefresh}</p>
           <h2 id="balcony-comparison-title" className="mt-3 font-serif text-2xl text-ink sm:text-3xl">
-            More room to enjoy the greenery
+            {dictionary.balconyTitle}
           </h2>
           <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink/65">
-            Compare the same balcony before and after a careful plant arrangement and maintenance visit.
+            {dictionary.balconyDescription}
           </p>
         </div>
-        <div className="flex shrink-0 border border-moss/20" aria-label="Choose comparison view">
+        <div className="flex shrink-0 border border-moss/20" aria-label={dictionary.comparisonLabel}>
           <button
             type="button"
             onClick={() => setReveal(100)}
             aria-pressed={reveal === 100}
             className={`px-3 py-2 text-xs transition-colors ${reveal === 100 ? "bg-moss text-greige" : "text-ink/70 hover:bg-sage/50"}`}
           >
-            Before
+            {dictionary.before}
           </button>
           <button
             type="button"
@@ -35,7 +37,7 @@ export default function BeforeAfterComparison() {
             aria-pressed={reveal === 0}
             className={`border-l border-moss/20 px-3 py-2 text-xs transition-colors ${reveal === 0 ? "bg-moss text-greige" : "text-ink/70 hover:bg-sage/50"}`}
           >
-            After
+            {dictionary.after}
           </button>
         </div>
       </div>
@@ -43,7 +45,7 @@ export default function BeforeAfterComparison() {
       <div className="relative isolate aspect-[4/5] max-h-[780px] overflow-hidden rounded-xl border border-moss/15 bg-sage/20 shadow-[0_18px_40px_rgba(28,47,38,0.12)] sm:aspect-[16/10]">
         <Image
           src={balconyAfter}
-          alt="Balcony after plant maintenance and a refreshed arrangement"
+          alt={dictionary.after}
           fill
           sizes="(min-width: 1024px) 80vw, 100vw"
           className="object-cover"
@@ -55,7 +57,7 @@ export default function BeforeAfterComparison() {
         >
           <Image
             src={balconyBefore}
-            alt="Balcony before the plant maintenance visit"
+            alt={dictionary.before}
             fill
             sizes="(min-width: 1024px) 80vw, 100vw"
             className="object-cover"
@@ -63,10 +65,10 @@ export default function BeforeAfterComparison() {
         </div>
 
         <span className="pointer-events-none absolute left-4 top-4 z-10 bg-ink/75 px-3 py-1.5 text-xs uppercase text-white">
-          Before
+          {dictionary.before}
         </span>
         <span className="pointer-events-none absolute right-4 top-4 z-10 bg-ink/75 px-3 py-1.5 text-xs uppercase text-white">
-          After
+          {dictionary.after}
         </span>
 
         <div
@@ -85,13 +87,13 @@ export default function BeforeAfterComparison() {
           max="100"
           value={reveal}
           onChange={(event) => setReveal(Number(event.target.value))}
-          aria-label="Reveal the before photo"
-          aria-valuetext={`${reveal}% of the before photo revealed`}
+          aria-label={dictionary.comparisonSlider}
+          aria-valuetext={`${reveal}%`}
           className="absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0 focus-visible:opacity-20 focus-visible:outline focus-visible:outline-4 focus-visible:outline-moss"
         />
       </div>
       <p className="mt-3 text-center text-xs text-ink/55">
-        Drag the divider or use the arrow keys to compare.
+        {dictionary.comparisonHelp}
       </p>
     </section>
   );

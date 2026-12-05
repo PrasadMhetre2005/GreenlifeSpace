@@ -61,7 +61,7 @@ export default function Navbar() {
 
         <button
           className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 md:hidden"
-          aria-label="Toggle menu"
+          aria-label={dictionary.toggleMenu}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >

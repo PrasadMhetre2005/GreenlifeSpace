@@ -1,37 +1,35 @@
-import type { Metadata } from "next";
+"use client";
+
 import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import { StatBlock } from "@/components/Testimonial";
 import { projects, stats } from "@/lib/data";
-
-export const metadata: Metadata = {
-  title: "About | Greenlife Spaces",
-  description: "Who we are and how we work.",
-};
+import TranslatedCopy from "@/components/TranslatedCopy";
+import { localizeProjectServices } from "@/lib/localized";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function AboutPage() {
+  const { dictionary } = useLanguage();
+  const translatedProjects = projects.map((project) => localizeProjectServices(project, dictionary));
   return (
     <div className="py-16 lg:py-24">
       <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6">
           <SectionHeading
-            eyebrow="About Greenlife Spaces"
-            title="We started with one office lobby that kept losing its plants"
+            eyebrow=""
+            title=""
+            eyebrowKey="aboutEyebrow"
+            titleKey="aboutTitle"
           />
           <div className="mt-6 max-w-prose space-y-4 text-[15px] leading-relaxed text-ink/70">
             <p>
-              Greenlife Spaces began as a small plant-maintenance round in
-              Pune, visiting a handful of offices that had given up on
-              keeping greenery alive between waterings. Word of mouth grew
-              the list of addresses; a proper schedule and a small team
-              followed.
+              <TranslatedCopy translationKey="aboutStory1" />
             </p>
             <p>
-              Today we look after homes, offices, cafés and event venues
-              across Pune and Mumbai, from a single desk plant to a
-              full-floor styling program. The job hasn&apos;t really changed —
-              we still show up, water what needs watering, and leave a
-              space looking like someone cares about it.
+              <TranslatedCopy translationKey="aboutStory2" />
+            </p>
+            <p>
+              <TranslatedCopy translationKey="aboutStory3" />
             </p>
           </div>
 
@@ -46,7 +44,7 @@ export default function AboutPage() {
           <div className="overflow-hidden rounded-[2rem] border border-moss/15 bg-sage/20 shadow-[0_24px_55px_rgba(28,47,38,0.14)]">
             <Image
               src="/img1.jpg"
-              alt="The Greenlife Spaces team on a maintenance visit"
+              alt={dictionary.teamPhotoAlt}
               width={768}
               height={960}
               priority
@@ -60,21 +58,21 @@ export default function AboutPage() {
       <section aria-labelledby="about-work-title" className="container-page mt-20 lg:mt-24">
         <div className="flex flex-wrap items-end justify-between gap-5 border-t border-moss/15 pt-10">
           <div>
-            <p className="specimen-tag">Our work</p>
+            <p className="specimen-tag"><TranslatedCopy translationKey="ourWork" /></p>
             <h2 id="about-work-title" className="mt-3 font-serif text-3xl text-ink sm:text-4xl">
-              A few spaces we care for
+              <TranslatedCopy translationKey="spacesWeCare" />
             </h2>
           </div>
           <a
             href="/our-work"
             className="inline-flex w-fit items-center gap-3 border-b border-moss pb-2 text-sm text-moss transition-colors hover:text-moss-dark"
           >
-            Explore all projects <span aria-hidden="true">→</span>
+            <TranslatedCopy translationKey="exploreProjects" /> <span aria-hidden="true">→</span>
           </a>
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
+          {translatedProjects.map((project) => (
             <a
               key={`${project.client}-${project.location}`}
               href="/our-work"
@@ -107,27 +105,24 @@ export default function AboutPage() {
       </section>
 
       <div className="container-page mt-24 border-t border-moss/15 pt-14">
-        <SectionHeading eyebrow="How we work" title="A few things we hold to" />
+        <SectionHeading eyebrow="" title="" eyebrowKey="howWeWork" titleKey="workPrinciples" />
         <div className="mt-10 grid gap-10 sm:grid-cols-3">
           <div>
-            <p className="specimen-tag">Reliability</p>
+            <p className="specimen-tag"><TranslatedCopy translationKey="reliability" /></p>
             <p className="mt-3 text-[15px] leading-relaxed text-ink/70">
-              Every request moves through a clear status, from submitted to
-              completed, so nothing is forgotten between visits.
+              <TranslatedCopy translationKey="reliabilityText" />
             </p>
           </div>
           <div>
-            <p className="specimen-tag">Straight talk</p>
+            <p className="specimen-tag"><TranslatedCopy translationKey="straightTalk" /></p>
             <p className="mt-3 text-[15px] leading-relaxed text-ink/70">
-              If a plant isn&apos;t right for a spot, we say so before selling it
-              to you — a healthy plant in the right place beats a doomed one.
+              <TranslatedCopy translationKey="straightTalkText" />
             </p>
           </div>
           <div>
-            <p className="specimen-tag">Low friction</p>
+            <p className="specimen-tag"><TranslatedCopy translationKey="lowFriction" /></p>
             <p className="mt-3 text-[15px] leading-relaxed text-ink/70">
-              No accounts or apps to manage bookings. A short form and a
-              confirmation is all it takes.
+              <TranslatedCopy translationKey="lowFrictionText" />
             </p>
           </div>
         </div>

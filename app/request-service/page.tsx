@@ -12,9 +12,12 @@ export default function RequestServicePage() {
   return (
     <div className="container-page py-16 lg:py-24">
       <SectionHeading
-        eyebrow="Request a visit"
-        title="Tell us what you need"
-        intro="Fill in your details and preferred time. We'll confirm the visit, usually the same day — no account or password required."
+        eyebrow=""
+        title=""
+        intro=""
+        eyebrowKey="requestEyebrow"
+        titleKey="requestTitle"
+        introKey="requestIntro"
       />
       <div className="mt-14 max-w-3xl">
         <Suspense fallback={null}>

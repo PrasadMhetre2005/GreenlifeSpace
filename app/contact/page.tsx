@@ -1,37 +1,34 @@
-import type { Metadata } from "next";
+"use client";
+
 import SectionHeading from "@/components/SectionHeading";
 import InquiryForm from "@/components/InquiryForm";
-
-export const metadata: Metadata = {
-  title: "Contact | Greenlife Spaces",
-  description: "General questions and inquiries.",
-};
-
-const whatsappUrl =
-  "https://wa.me/918830539463?text=" +
-  encodeURIComponent("Hello Greenlife Spaces, I would like to know more about your services.");
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function ContactPage() {
+  const { dictionary } = useLanguage();
   return (
     <div className="container-page py-16 lg:py-24">
       <SectionHeading
-        eyebrow="Contact"
-        title="Have a question first?"
-        intro="For a specific visit, use Request a Service Visit instead — this form is for general questions."
+        eyebrow=""
+        title=""
+        intro=""
+        eyebrowKey="contactEyebrow"
+        titleKey="contactTitle"
+        introKey="contactIntro"
       />
       <div className="mt-14 max-w-3xl">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-y border-moss/15 py-5">
           <div>
-            <p className="text-sm font-medium text-ink">Prefer a quick reply?</p>
-            <p className="mt-1 text-sm text-ink/60">Message Greenlife Spaces directly on WhatsApp.</p>
+            <p className="text-sm font-medium text-ink">{dictionary.quickReply}</p>
+            <p className="mt-1 text-sm text-ink/60">{dictionary.whatsappDescription}</p>
           </div>
           <a
-            href={whatsappUrl}
+            href="https://wa.me/918830539463"
             target="_blank"
             rel="noreferrer"
             className="rounded-sm bg-[#25D366] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1da851]"
           >
-            Chat on WhatsApp
+            {dictionary.chatOnWhatsApp}
           </a>
         </div>
         <InquiryForm />

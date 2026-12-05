@@ -3,6 +3,7 @@ import { Fraunces, Work_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingContactLinks from "@/components/FloatingContactLinks";
 import { LanguageProvider } from "@/components/LanguageProvider";
 
 const fraunces = Fraunces({
@@ -38,6 +39,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <FloatingContactLinks />
         </LanguageProvider>
       </body>
     </html>

@@ -10,7 +10,8 @@ import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import { Testimonial, StatBlock } from "@/components/Testimonial";
 import { services, testimonials, stats } from "@/lib/data";
 import glassDecorationView from "../photos/glass decoration veiw.jpg";
-import plantCareGirl from "../photos/plant care girl.jpeg";
+// import plantCareGirl from "../photos/plant care girl.jpeg";
+import WallDecore from "../photos/wall decore.jpg";
 import { useLanguage } from "@/components/LanguageProvider";
 
 type ShowcasePreview = {
@@ -87,15 +88,15 @@ export default function Home() {
           <div className="relative w-full overflow-hidden rounded-[2rem] border border-[#d9efb5]/45 bg-[#173b2b] shadow-[0_34px_80px_rgba(20,52,36,0.34)] ring-1 ring-[#b9d989]/35">
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(13,44,30,0.02),rgba(13,44,30,0.08),rgba(8,30,21,0.62))]" />
             <Image
-              src={plantCareGirl}
-              alt="Plant care specialist tending indoor plants"
+              src={WallDecore}
+              alt={dictionary.heroImageAlt}
               className="aspect-[4/5] w-full object-cover object-[center_35%] opacity-100 saturate-[1.22] contrast-[1.06]"
             />
 
             <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_42%,rgba(8,30,21,0.12)_58%,rgba(8,30,21,0.76)_100%)]" />
 
             <div className="absolute left-5 top-5 z-10 rounded-full border border-[#d9efb5]/50 bg-[#193f2c]/75 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e8f7c9] backdrop-blur-sm">
-              Indoor styling
+              {dictionary.indoorStyling}
             </div>
 
             <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
@@ -108,7 +109,7 @@ export default function Home() {
             </div>
           </div>
           <PhotoPlaceholder
-            label="leaf detail"
+            label={dictionary.leafDetail}
             tone="ochre"
             clip="clip-leaf-alt"
             className="absolute -bottom-8 -left-8 hidden aspect-square w-40 sm:block"

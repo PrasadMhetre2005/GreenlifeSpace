@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SectionHeading from "@/components/SectionHeading";
+import TranslatedCopy from "@/components/TranslatedCopy";
 import { services } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function ServicesPage() {
     <main className="relative isolate overflow-hidden py-16 lg:py-24">
       <Image
         src="/img2.jpg"
-        alt="Colorful garden plants in a lively green space"
+        alt=""
         fill
         priority
         sizes="100vw"
@@ -23,9 +24,12 @@ export default function ServicesPage() {
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(244,242,231,0.3),rgba(232,228,214,0.48))]" />
       <div className="container-page relative z-10">
         <SectionHeading
-          eyebrow="Services"
-          title="Every way we work with plants"
-          intro="Each visit is booked the same simple way — pick a service, share your address and a preferred time, and we confirm the rest."
+          eyebrow=""
+          title=""
+          intro=""
+          eyebrowKey="servicesEyebrow"
+          titleKey="servicesTitle"
+          introKey="servicesPageIntro"
         />
 
         <div className="mt-14 grid gap-5">
@@ -54,7 +58,7 @@ export default function ServicesPage() {
                 className="inline-flex items-center gap-2 rounded-sm border border-moss px-5 py-2.5 text-sm font-medium text-moss-dark transition-colors hover:bg-moss hover:text-greige"
               >
                 <span>•</span>
-                Book this service
+                <TranslatedCopy translationKey="bookService" />
               </Link>
             </div>
           </div>

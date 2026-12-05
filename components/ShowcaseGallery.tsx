@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { getJSON } from "@/lib/api";
 import { projects, type Project } from "@/lib/data";
+import { useLanguage, type TranslationKey } from "@/components/LanguageProvider";
+import { localizeProjectServices } from "@/lib/localized";
 import glassDecorationView from "../photos/glass decoration veiw.jpg";
 import plantCareGirlImage from "../photos/plant care girl.jpeg";
 import waterThowingImage from "../photos/water thwoing.jpg";
@@ -20,7 +22,15 @@ type ShowcaseRecord = {
 };
 
 function formatService(slug: string) {
-  return slug.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
+  const labels: Record<string, string> = {
+    "plant-styling": "Plant Styling",
+    "plant-maintenance": "Plant Maintenance",
+    "plant-polishing": "Plant Polishing",
+    "office-greening": "Office Greening",
+    "event-styling": "Event & Hotel Styling",
+    "plant-doctor": "Plant Doctor Visit",
+  };
+  return labels[slug] ?? slug.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
 }
 
 function imageForProject(record: ShowcaseRecord): Project["image"] {
@@ -32,9 +42,19 @@ function imageForProject(record: ShowcaseRecord): Project["image"] {
   return glassDecorationView;
 }
 
+const serviceFilterKeys: Record<string, TranslationKey> = {
+  "Plant Styling": "servicePlantStyling",
+  "Plant Maintenance": "servicePlantMaintenance",
+  "Plant Polishing": "servicePlantPolishing",
+  "Office Greening": "serviceOfficeGreening",
+  "Event & Hotel Styling": "serviceEventStyling",
+  "Plant Doctor Visit": "servicePlantDoctor",
+};
+
 export default function ShowcaseGallery() {
+  const { dictionary } = useLanguage();
   const [items, setItems] = useState<Project[]>(projects);
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState("all");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -53,25 +73,31 @@ export default function ShowcaseGallery() {
       })
       .catch(() => {
         setItems(projects);
-        setError("Showing featured projects while the live gallery reconnects.");
+        setError(dictionary.reconnectingGallery);
       });
-  }, []);
+  }, [dictionary.reconnectingGallery]);
 
-  const filters = ["All", ...Array.from(new Set(items.flatMap((item) => item.servicesPerformed)))];
-  const visible = filter === "All" ? items : items.filter((item) => item.servicesPerformed.includes(filter));
+  const filters = Array.from(new Set(items.flatMap((item) => item.servicesPerformed)));
+  const localizedItems = items.map((item) => localizeProjectServices(item, dictionary));
+  const visible = filter === "all"
+    ? localizedItems
+    : localizedItems.filter((item, index) => items[index].servicesPerformed.includes(filter));
 
   return (
     <>
       <div className="mt-8 flex flex-wrap gap-2">
+        <button type="button" onClick={() => setFilter("all")} className={`border px-3 py-2 text-xs transition-colors ${filter === "all" ? "border-moss bg-moss text-greige" : "border-moss/20 text-ink/70 hover:border-moss"}`}>
+          {dictionary.all}
+        </button>
         {filters.map((item) => (
           <button key={item} type="button" onClick={() => setFilter(item)} className={`border px-3 py-2 text-xs transition-colors ${filter === item ? "border-moss bg-moss text-greige" : "border-moss/20 text-ink/70 hover:border-moss"}`}>
-            {item}
+            {serviceFilterKeys[item] ? dictionary[serviceFilterKeys[item]] : item}
           </button>
         ))}
       </div>
       <div className="mt-8 grid gap-12 sm:grid-cols-3">
         {error && <p role="status" className="text-sm text-ink/55 sm:col-span-3">{error}</p>}
-        {visible.length === 0 && !error && <p className="text-sm text-ink/60">No published projects yet.</p>}
+        {visible.length === 0 && !error && <p className="text-sm text-ink/60">{dictionary.noProjects}</p>}
         {visible.map((project) => (
           <article key={`${project.client}-${project.location}`}>
             <div className="overflow-hidden rounded-2xl border border-moss/10 bg-sage/10">
